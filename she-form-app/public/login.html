@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1b2f1b">
+  <meta name="robots" content="noindex">
+  <title>Masuk — SHE Report Dashboard</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="auth-page">
+  <main class="auth-wrap">
+    <div class="hero">
+      <img class="hero-logo" src="aal-logo.svg" alt="Astra Agro Lestari">
+      <h1>SHE REPORT</h1>
+      <p>Astra Agro Lestari — Dashboard SHE Officer</p>
+    </div>
+
+    <form id="loginForm" class="card auth-card" novalidate>
+      <h2 class="auth-title">Masuk ke Akun</h2>
+      <p id="error" class="error" hidden></p>
+      <label class="field"><span>Email</span>
+        <input type="email" name="email" autocomplete="email" placeholder="nama@perusahaan.com" required>
+      </label>
+      <label class="field"><span>Kata Sandi</span>
+        <input type="password" name="password" autocomplete="current-password" placeholder="••••••••" required>
+      </label>
+      <button type="submit" class="save">Masuk</button>
+    </form>
+
+    <form id="changeForm" class="card auth-card" novalidate hidden>
+      <h2 class="auth-title">Ganti Password</h2>
+      <p class="muted center">Ini login pertama Anda. Buat password baru (minimal 8 karakter) sebelum melanjutkan.</p>
+      <p id="changeError" class="error" hidden></p>
+      <label class="field"><span>Password Lama</span>
+        <input type="password" name="current" autocomplete="current-password" required>
+      </label>
+      <label class="field"><span>Password Baru</span>
+        <input type="password" name="password" autocomplete="new-password" minlength="8" required>
+      </label>
+      <label class="field"><span>Ulangi Password Baru</span>
+        <input type="password" name="password2" autocomplete="new-password" minlength="8" required>
+      </label>
+      <button type="submit" class="save">Simpan Password</button>
+    </form>
+
+    <p class="footer">© <span id="year">2026</span> Astra Agro Lestari</p>
+  </main>
+
+  <script type="module">
+    document.getElementById("year").textContent = new Date().getFullYear();
+    const loginForm = document.getElementById("loginForm");
+    const changeForm = document.getElementById("changeForm");
+
+    const post = async (url, body) => {
+      const res = await fetch(url, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
+      const out = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(out.error || "Terjadi kesalahan. Silakan coba lagi.");
+      return out;
+    };
+    const showErr = (id, msg) => {
+      const el = document.getElementById(id);
+      el.textContent = msg;
+      el.hidden = !msg;
+    };
+    const askChange = () => {
+      loginForm.hidden = true;
+      changeForm.hidden = false;
+      changeForm.elements.current.value = loginForm.elements.password.value;
+      changeForm.elements.password.focus();
+    };
+
+    // Sudah login? langsung ke dashboard (atau ke ganti password)
+    fetch("/api/auth/me").then((r) => (r.ok ? r.json() : null)).then((out) => {
+      if (!out) return;
+      if (out.user.must_change) askChange();
+      else location.replace("/dashboard");
+    });
+
+    loginForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const f = loginForm.elements;
+      if (!f.email.value.trim() || !f.password.value) return showErr("error", "Email dan kata sandi wajib diisi.");
+      const btn = loginForm.querySelector("button");
+      btn.disabled = true;
+      btn.textContent = "Memeriksa…";
+      try {
+        const { user } = await post("/api/auth/login", { email: f.email.value, password: f.password.value });
+        showErr("error", "");
+        if (user.must_change) askChange();
+        else location.replace("/dashboard");
+      } catch (err) {
+        showErr("error", err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Masuk";
+      }
+    });
+
+    changeForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const f = changeForm.elements;
+      if (f.password.value.length < 8) return showErr("changeError", "Password baru minimal 8 karakter.");
+      if (f.password.value !== f.password2.value) return showErr("changeError", "Ulangi password tidak sama.");
+      try {
+        await post("/api/auth/password", { current: f.current.value, password: f.password.value });
+        location.replace("/dashboard");
+      } catch (err) {
+        showErr("changeError", err.message);
+      }
+    });
+  </script>
+</body>
+</html>

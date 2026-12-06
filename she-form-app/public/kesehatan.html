@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Form Cek Kesehatan</title>
+  <meta name="theme-color" content="#1b2f1b">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="back" href="rtw.html" aria-label="Kembali ke RTW"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></a>
+    <img class="logo" src="aal-logo.svg" alt="Astra Agro Lestari">
+    <div>
+      <div class="brand">SHE REPORT</div>
+      <div class="subtitle">Cek Kesehatan &amp; Fatigue</div>
+    </div>
+  </header>
+
+  <main>
+    <form id="form" novalidate>
+      <section class="card">
+        <h2><span class="step">1</span> Data Pemeriksaan</h2>
+        <div id="commonFields"></div>
+      </section>
+
+      <section class="card">
+        <h2><span class="step">2</span> Pekerja</h2>
+        <div class="field">
+          <div class="toggle" role="radiogroup" aria-label="Jenis pekerja">
+            <label><input type="radio" name="jenis" value="INTI"><span>INTI</span></label>
+            <label><input type="radio" name="jenis" value="KONTRAKTOR"><span>KONTRAKTOR</span></label>
+          </div>
+        </div>
+
+        <div id="intiBox" class="sub" hidden>
+          <div class="field" id="pekerja">
+            <span>Nama Pekerja</span>
+            <div class="chips"></div>
+            <div class="search">
+              <input type="search" autocomplete="off">
+              <ul class="results" hidden></ul>
+            </div>
+            <small class="muted">Karyawan di bawah asisten terpilih</small>
+          </div>
+          <label class="field">
+            <span>Item Kerja</span>
+            <input type="text" name="item_kerja" readonly class="locked" placeholder="Terisi otomatis setelah pilih pekerja">
+            <small class="muted" id="itemKerjaNote">Otomatis sesuai jabatan pekerja di data karyawan</small>
+          </label>
+        </div>
+
+        <div id="kontraktorBox" class="sub" hidden>
+          <label class="field"><span>Nomor PO</span><input type="text" name="nomor_po"></label>
+          <label class="field"><span>Nama Vendor</span><input type="text" name="nama_vendor"></label>
+          <label class="field"><span>Jenis Pekerjaan</span><input type="text" name="jenis_pekerjaan"></label>
+          <label class="field"><span>Nama Pekerja</span><input type="text" name="pekerja_nama"></label>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2><span class="step">3</span> Hasil Cek Kesehatan</h2>
+        <label class="field">
+          <span>Suhu (°C)</span>
+          <input type="number" name="suhu" inputmode="decimal" step="0.1" min="30" max="45" placeholder="Mis. 36.5">
+          <p class="suhu-warning" id="suhuWarning" role="alert" hidden>⚠ Suhu 37 °C atau lebih — pekerja perlu diperiksa lebih lanjut</p>
+        </label>
+        <div class="tensi">
+          <label class="field"><span>Tensi Sistol (SYS)</span>
+            <input type="number" name="tensi_sys" inputmode="numeric" step="1" min="50" max="260" placeholder="Mis. 120"></label>
+          <span class="tensi-slash" aria-hidden="true">/</span>
+          <label class="field"><span>Tensi Diastol (DIA)</span>
+            <input type="number" name="tensi_dia" inputmode="numeric" step="1" min="30" max="160" placeholder="Mis. 80"></label>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2><span class="step">4</span> Indikasi Fatigue</h2>
+        <ul class="indikasi">
+          <li>Kerja &gt; 10 jam (lembur &gt; 3 jam)</li>
+          <li>Kerja di hari libur (perintah atasan)</li>
+          <li>Berkendara &gt; 4 jam tanpa istirahat</li>
+          <li>Angkat beban &gt; 20 kg sebanyak 25× tanpa jeda (10 ton/hari)</li>
+        </ul>
+        <div class="field">
+          <span>Apakah pekerja memiliki salah satu indikasi di atas?</span>
+          <div class="toggle" role="radiogroup">
+            <label><input type="radio" name="indikasi_fatigue" value="YA"><span>YA</span></label>
+            <label><input type="radio" name="indikasi_fatigue" value="TIDAK"><span>TIDAK</span></label>
+          </div>
+        </div>
+
+        <div id="assessmentBox" class="sub" hidden>
+          <p class="muted assessment-title">Assessment Fatigue</p>
+          <div id="questions"></div>
+
+          <p class="atasan-note manual" id="risikoNote" hidden>Ada jawaban berisiko. Mandor memutuskan apakah pekerja perlu test fatigue.</p>
+          <div class="field" id="lanjutBox" hidden>
+            <span>Lanjut test fatigue?</span>
+            <div class="toggle" role="radiogroup">
+              <label><input type="radio" name="lanjut_test" value="YA"><span>YA, lakukan test</span></label>
+              <label><input type="radio" name="lanjut_test" value="TIDAK"><span>TIDAK</span></label>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="field sub" id="testBox" hidden>
+          <span>Hasil Test Fatigue <small class="muted">(test manual oleh mandor)</small></span>
+          <div class="toggle" role="radiogroup">
+            <label><input type="radio" name="hasil_fatigue" value="LULUS"><span>LULUS</span></label>
+            <label><input type="radio" name="hasil_fatigue" value="TIDAK LULUS"><span class="risk">TIDAK LULUS</span></label>
+          </div>
+        </div>
+
+        <div class="hasil-box" id="hasilBox" hidden></div>
+      </section>
+
+      <p id="error" class="error" hidden></p>
+      <button type="submit" id="saveBtn" class="save">Simpan Pemeriksaan</button>
+    </form>
+
+    <div id="success" class="card success" hidden>
+      <div class="success-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
+      <h2>Tersimpan</h2>
+      <p id="successText"></p>
+      <div id="savedSummary"></div>
+      <button type="button" id="newBtn" class="save">Periksa Pekerja Berikutnya</button>
+      <a class="link-btn" href="status.html?grup=rtw">Cek Status Laporan</a>
+      <a class="link-btn" href="rtw.html">Kembali ke Menu RTW</a>
+    </div>
+  </main>
+
+  <script type="module" src="kesehatan.js"></script>
+</body>
+</html>

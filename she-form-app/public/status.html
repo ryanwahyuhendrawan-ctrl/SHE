@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cek Status Laporan</title>
+  <meta name="theme-color" content="#1b2f1b">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="back" href="./" aria-label="Kembali ke menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></a>
+    <img class="logo" src="aal-logo.svg" alt="Astra Agro Lestari">
+    <div>
+      <div class="brand">SHE REPORT</div>
+      <div class="subtitle">Cek Status Laporan</div>
+    </div>
+  </header>
+
+  <main class="wide-main">
+    <section class="card status-filter">
+      <div class="field">
+        <span>Jenis Laporan</span>
+        <div class="toggle" id="typeToggle" role="radiogroup" aria-label="Jenis laporan"></div>
+      </div>
+      <div class="filter-row">
+        <label class="field"><span>Site</span>
+          <select id="site"><option value="">Pilih site…</option><option value="BIM">BIM</option><option value="PPS">PPS</option></select>
+        </label>
+        <label class="field grow"><span>Asisten</span>
+          <select id="asisten" disabled><option value="">Pilih site dulu</option></select>
+        </label>
+      </div>
+      <div class="filter-row">
+        <label class="field"><span>Dari</span><input type="date" id="from"></label>
+        <label class="field"><span>Sampai</span><input type="date" id="to"></label>
+      </div>
+      <p class="muted small-legend">
+        <span class="mx-key v">1</span> Verified ·
+        <span class="mx-key u">1</span> Uploaded (menunggu dicek Asisten) ·
+        <span class="mx-key a">1</span> Authorized Asisten (menunggu verifikasi SHE) ·
+        <span class="mx-key p">1</span> Perlu Perbaikan (lihat catatan SHE) ·
+        <b>–</b> belum lapor · ketuk angka untuk melihat isi laporan
+      </p>
+    </section>
+
+    <p id="error" class="error" hidden></p>
+    <p id="summary" class="muted" hidden></p>
+    <div class="status-table-wrap" id="tableWrap" hidden>
+      <table class="matrix" id="table"></table>
+    </div>
+  </main>
+
+  <dialog id="detail" class="detail-dialog">
+    <div class="detail-head">
+      <h3 id="detailTitle"></h3>
+      <button type="button" class="detail-close" id="detailClose" aria-label="Tutup">✕</button>
+    </div>
+    <div id="detailBody"></div>
+  </dialog>
+
+  <script type="module" src="status.js"></script>
+</body>
+</html>

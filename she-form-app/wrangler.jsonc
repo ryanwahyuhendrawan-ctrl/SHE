@@ -1,0 +1,23 @@
+{
+  "name": "she-form-app",
+  "main": "src/index.js",
+  "compatibility_date": "2026-05-01",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*", "/foto/*", "/dashboard", "/dashboard.html"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "she-report",
+      "database_id": "a26f3be9-911d-4e8d-82c5-67292db8f9e4"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "FOTO",
+      "bucket_name": "she-report-foto"
+    }
+  ]
+}

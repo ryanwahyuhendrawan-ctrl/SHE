@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Form At Risk Behavior</title>
+  <meta name="theme-color" content="#1b2f1b">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="back" href="lk3.html" aria-label="Kembali ke LK3 Leader"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></a>
+    <img class="logo" src="aal-logo.svg" alt="Astra Agro Lestari">
+    <div>
+      <div class="brand">SHE REPORT</div>
+      <div class="subtitle">At Risk Behavior</div>
+    </div>
+  </header>
+
+  <main>
+    <form id="form" novalidate>
+      <section class="card">
+        <h2><span class="step">1</span> Data Pengamatan</h2>
+        <div id="commonFields"></div>
+
+        <div class="field">
+          <span>Foto Pengamatan</span>
+          <label class="photo" id="fotoBox">
+            <input type="file" accept="image/*" capture="environment">
+            <img alt="" hidden>
+            <span>Ambil foto dengan Kamera atau pilih dari Galeri</span>
+          </label>
+        </div>
+
+        <div class="field">
+          <span>At Risk Behavior</span>
+          <div class="toggle" role="radiogroup">
+            <label><input type="radio" name="atrisk" value="ADA"><span>ADA</span></label>
+            <label><input type="radio" name="atrisk" value="TIDAK ADA"><span>TIDAK ADA</span></label>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" id="section2" hidden>
+        <h2><span class="step">2</span> Detail Temuan</h2>
+
+        <label class="field">
+          <span>Kode At Risk Behavior</span>
+          <select name="kode_atrisk"><option value="">Pilih site dulu</option></select>
+          <small id="kodeInfo" class="muted"></small>
+        </label>
+
+        <label class="field">
+          <span>Uraian Temuan</span>
+          <textarea name="uraian_temuan" rows="3" placeholder="Jelaskan perilaku berisiko yang ditemukan"></textarea>
+        </label>
+
+        <div class="field" id="pekerja">
+          <span>NPK - Nama Pekerja</span>
+          <div class="chips"></div>
+          <div class="search">
+            <input type="search" placeholder="Cari NPK atau nama (min. 2 huruf)" autocomplete="off">
+            <ul class="results" hidden></ul>
+          </div>
+          <small class="muted">Hanya karyawan di bawah asisten terpilih (+ staff). Bisa lebih dari 1 pekerja.</small>
+        </div>
+
+        <label class="field">
+          <span>Hasil Coaching Konseling</span>
+          <textarea name="hasil_coaching" rows="3"></textarea>
+        </label>
+      </section>
+
+      <p id="error" class="error" hidden></p>
+      <button type="submit" id="saveBtn" class="save" hidden>Simpan</button>
+    </form>
+
+    <div id="success" class="card success" hidden>
+      <div class="success-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
+      <h2>Tersimpan</h2>
+      <p id="successText"></p>
+      <div id="savedSummary"></div>
+      <button type="button" id="newBtn" class="save">Isi Laporan Baru</button>
+      <a class="link-btn" href="status.html?grup=lk3">Cek Status Laporan</a>
+      <a class="link-btn" href="lk3.html">Kembali ke Menu LK3 Leader</a>
+    </div>
+  </main>
+
+  <script type="module" src="atrisk.js"></script>
+</body>
+</html>

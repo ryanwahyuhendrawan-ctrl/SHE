@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Form Pemeriksaan APD</title>
+  <meta name="theme-color" content="#1b2f1b">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="back" href="rtw.html" aria-label="Kembali ke RTW"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></a>
+    <img class="logo" src="aal-logo.svg" alt="Astra Agro Lestari">
+    <div>
+      <div class="brand">SHE REPORT</div>
+      <div class="subtitle">Pemeriksaan APD</div>
+    </div>
+  </header>
+
+  <main>
+    <form id="form" novalidate>
+      <section class="card">
+        <h2><span class="step">1</span> Data Pemeriksaan</h2>
+        <div id="commonFields"></div>
+      </section>
+
+      <section class="card">
+        <h2><span class="step">2</span> Pekerja</h2>
+        <div class="field">
+          <div class="toggle" role="radiogroup" aria-label="Jenis pekerja">
+            <label><input type="radio" name="jenis" value="INTI"><span>INTI</span></label>
+            <label><input type="radio" name="jenis" value="KONTRAKTOR"><span>KONTRAKTOR</span></label>
+          </div>
+        </div>
+
+        <div id="intiBox" class="sub" hidden>
+          <div class="field" id="pekerja">
+            <span>Nama Pekerja</span>
+            <div class="chips"></div>
+            <div class="search">
+              <input type="search" autocomplete="off">
+              <ul class="results" hidden></ul>
+            </div>
+            <small class="muted">Karyawan di bawah asisten terpilih</small>
+          </div>
+        </div>
+
+        <div id="kontraktorBox" class="sub" hidden>
+          <label class="field"><span>Nomor PO</span><input type="text" name="nomor_po"></label>
+          <label class="field"><span>Nama Vendor</span><input type="text" name="nama_vendor"></label>
+          <label class="field"><span>Jenis Pekerjaan</span><input type="text" name="jenis_pekerjaan"></label>
+          <label class="field"><span>Nama Pekerja</span><input type="text" name="pekerja_nama"></label>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2><span class="step">3</span> Kondisi APD</h2>
+        <label class="field">
+          <span>Item Kerja</span>
+          <select name="item_id"></select>
+          <small class="muted" id="itemNote">Daftar APD wajib muncul sesuai Item Kerja (DB APD)</small>
+        </label>
+        <div id="apdList"></div>
+        <div class="hasil-box" id="hasilBox" hidden></div>
+      </section>
+
+      <section class="card">
+        <h2><span class="step">4</span> Foto Bukti <small class="muted">(opsional)</small></h2>
+        <label class="photo" id="fotoBox">
+          <input type="file" accept="image/*" capture="environment">
+          <img alt="" hidden>
+          <span>Ambil foto dengan Kamera atau pilih dari Galeri</span>
+        </label>
+      </section>
+
+      <p id="error" class="error" hidden></p>
+      <button type="submit" id="saveBtn" class="save">Simpan Pemeriksaan</button>
+    </form>
+
+    <div id="success" class="card success" hidden>
+      <div class="success-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
+      <h2>Tersimpan</h2>
+      <p id="successText"></p>
+      <div id="savedSummary"></div>
+      <button type="button" id="newBtn" class="save">Periksa Pekerja Berikutnya</button>
+      <a class="link-btn" href="status.html?grup=rtw">Cek Status Laporan</a>
+      <a class="link-btn" href="rtw.html">Kembali ke Menu RTW</a>
+    </div>
+  </main>
+
+  <script type="module" src="apd.js"></script>
+</body>
+</html>

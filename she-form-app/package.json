@@ -1,0 +1,19 @@
+{
+  "name": "she-form-app",
+  "private": true,
+  "scripts": {
+    "seed:build": "python -I tools/build_seed.py",
+    "db:migrate:local": "wrangler d1 execute she-report --local --file=migrations/0001_schema.sql && wrangler d1 execute she-report --local --file=migrations/0002_nearmiss_cka.sql && wrangler d1 execute she-report --local --file=migrations/0003_users.sql && wrangler d1 execute she-report --local --file=migrations/0004_bagian_urutan.sql && wrangler d1 execute she-report --local --file=migrations/0005_struktur.sql && wrangler d1 execute she-report --local --file=migrations/0006_status.sql && wrangler d1 execute she-report --local --file=migrations/0007_kesehatan.sql && wrangler d1 execute she-report --local --file=migrations/0008_kesehatan_perlu_test.sql && wrangler d1 execute she-report --local --file=migrations/0009_kesehatan_lanjut_test.sql && wrangler d1 execute she-report --local --file=migrations/0010_apd.sql && wrangler d1 execute she-report --local --file=migrations/0011_apd_na.sql && wrangler d1 execute she-report --local --file=migrations/0012_catatan_verifikasi.sql && wrangler d1 execute she-report --local --file=migrations/0013_otorisasi_asisten.sql",
+    "db:seed:local": "wrangler d1 execute she-report --local --file=seed/seed.sql",
+    "db:migrate:remote": "wrangler d1 execute she-report --remote --file=migrations/0001_schema.sql && wrangler d1 execute she-report --remote --file=migrations/0002_nearmiss_cka.sql && wrangler d1 execute she-report --remote --file=migrations/0003_users.sql && wrangler d1 execute she-report --remote --file=migrations/0004_bagian_urutan.sql && wrangler d1 execute she-report --remote --file=migrations/0005_struktur.sql && wrangler d1 execute she-report --remote --file=migrations/0006_status.sql && wrangler d1 execute she-report --remote --file=migrations/0007_kesehatan.sql && wrangler d1 execute she-report --remote --file=migrations/0008_kesehatan_perlu_test.sql && wrangler d1 execute she-report --remote --file=migrations/0009_kesehatan_lanjut_test.sql && wrangler d1 execute she-report --remote --file=migrations/0010_apd.sql && wrangler d1 execute she-report --remote --file=migrations/0011_apd_na.sql && wrangler d1 execute she-report --remote --file=migrations/0012_catatan_verifikasi.sql && wrangler d1 execute she-report --remote --file=migrations/0013_otorisasi_asisten.sql",
+    "db:seed:remote": "wrangler d1 execute she-report --remote --file=seed/seed.sql",
+    "seed:apd": "python -I tools/build_apd_seed.py",
+    "db:seed:apd:local": "wrangler d1 execute she-report --local --file=seed/apd.sql",
+    "db:seed:apd:remote": "wrangler d1 execute she-report --remote --file=seed/apd.sql",
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "4.90.0"
+  }
+}

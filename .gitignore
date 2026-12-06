@@ -1,0 +1,22 @@
+# Rahasia & password: JANGAN di-commit
+admin-login-awal.txt
+akun-askep.txt
+*.dev.vars
+.dev.vars
+.env
+.env.*
+she-form-app/seed/admin.sql
+
+# Cache / hasil build lokal
+node_modules/
+.wrangler/
+she-form-app/.wrangler/
+__pycache__/
+*.pyc
+
+# File sementara Excel/Office
+~$*
+.~lock.*
+
+# Pengaturan lokal Claude Code
+.claude/settings.local.json

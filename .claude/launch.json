@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "she-form-app",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": ["--no-install", "wrangler", "dev", "-c", "she-form-app/wrangler.jsonc", "--port", "8787"],
+      "port": 8787
+    }
+  ]
+}

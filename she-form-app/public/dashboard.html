@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1b2f1b">
+  <meta name="robots" content="noindex">
+  <title>Dashboard — SHE Report</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body class="dash">
+  <aside class="sidebar">
+    <div class="side-brand">
+      <img class="logo" src="aal-logo.svg" alt="Astra Agro Lestari">
+      <div>
+        <div class="brand">SHE REPORT</div>
+        <div class="subtitle">Astra Agro Lestari</div>
+      </div>
+    </div>
+    <nav class="side-nav">
+      <a href="#ringkasan" data-view="ringkasan" data-staff>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M7 16v-3"/><path d="M12 16V9"/><path d="M17 16v-6"/></svg>
+        Ringkasan</a>
+      <a href="#laporan" data-view="laporan">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M8 13h8"/><path d="M8 17h8"/></svg>
+        Data Laporan</a>
+      <a href="#kepatuhan" data-view="kepatuhan" data-staff>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m16 11 2 2 4-4"/></svg>
+        Kepatuhan Lapor</a>
+      <a href="#user" data-view="user" data-admin hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        Kelola User</a>
+      <a href="#akun" data-view="akun">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        Ganti Password</a>
+    </nav>
+    <div class="side-user">
+      <div id="userName">…</div>
+      <small id="userEmail"></small>
+    </div>
+  </aside>
+
+  <div class="dash-main">
+    <header class="dash-top">
+      <h1 id="viewTitle">Ringkasan</h1>
+      <div class="top-right">
+        <span class="role-badge" id="userRole"></span>
+        <button type="button" class="btn-ghost" id="logoutBtn">Keluar</button>
+      </div>
+    </header>
+
+    <div class="filters" id="filters">
+      <div class="seg" id="presets" role="group" aria-label="Rentang waktu">
+        <button type="button" data-preset="month" class="active">Bulan ini</button>
+        <button type="button" data-preset="30">30 hari</button>
+        <button type="button" data-preset="90">90 hari</button>
+        <button type="button" data-preset="year">Tahun ini</button>
+      </div>
+      <label class="f-date"><span>Dari</span><input type="date" id="fFrom"></label>
+      <label class="f-date"><span>Sampai</span><input type="date" id="fTo"></label>
+      <select id="fSite" aria-label="Site"><option value="">Semua Site</option><option>BIM</option><option>PPS</option></select>
+      <select id="fDept" aria-label="Departemen"><option value="">Semua Departemen</option></select>
+      <select id="fAfd" aria-label="Afd/Bagian"><option value="">Semua Afd/Bagian</option></select>
+      <button type="button" class="btn-outline" id="exportBtn" data-staff>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
+        Download Excel</button>
+    </div>
+
+    <!-- RINGKASAN -->
+    <section class="view" id="view-ringkasan">
+      <div class="kpis">
+        <div class="kpi" data-series="atrisk">
+          <div class="kpi-head"><i class="dot"></i>At Risk Behavior</div>
+          <div class="kpi-value" id="kAtrisk">–</div>
+          <div class="kpi-sub" id="kAtriskSub"></div>
+        </div>
+        <div class="kpi" data-series="nearmiss">
+          <div class="kpi-head"><i class="dot"></i>Nearmiss</div>
+          <div class="kpi-value" id="kNearmiss">–</div>
+          <div class="kpi-sub" id="kNearmissSub"></div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-head"><span class="kpi-icon" aria-hidden="true">♥</span>RTW</div>
+          <div class="kpi-value" id="kKesehatan">–</div>
+          <div class="kpi-sub" id="kKesehatanSub"></div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-head"><span class="kpi-icon apd" aria-hidden="true">⛑</span>APD</div>
+          <div class="kpi-value" id="kApd">–</div>
+          <div class="kpi-sub" id="kApdSub"></div>
+        </div>
+        <div class="kpi" data-series="cka">
+          <div class="kpi-head"><i class="dot"></i>CKA</div>
+          <div class="kpi-value" id="kCka">–</div>
+          <div class="kpi-sub" id="kCkaSub"></div>
+        </div>
+      </div>
+
+      <div class="panel wide">
+        <div class="panel-head">
+          <h3>Tren Laporan <small id="trendUnit"></small></h3>
+          <div class="legend">
+            <span><i class="dot" data-series="atrisk"></i>At Risk</span>
+            <span><i class="dot" data-series="nearmiss"></i>Nearmiss</span>
+            <span><i class="dot" data-series="cka"></i>CKA</span>
+          </div>
+        </div>
+        <div class="chart-box tall" id="trendBox"><canvas id="chTrend" aria-label="Grafik tren laporan"></canvas></div>
+        <p class="empty" id="trendEmpty" hidden>Belum ada laporan pada rentang ini.</p>
+      </div>
+
+      <div class="panel-grid">
+        <div class="panel">
+          <div class="panel-head">
+            <h3>Laporan per Afd / Bagian</h3>
+            <div class="legend">
+              <span><i class="dot" data-series="atrisk"></i>At Risk</span>
+              <span><i class="dot" data-series="nearmiss"></i>Nearmiss</span>
+              <span><i class="dot" data-series="cka"></i>CKA</span>
+            </div>
+          </div>
+          <div class="chart-box" id="afdBox"><canvas id="chAfd" aria-label="Grafik laporan per afdeling"></canvas></div>
+          <p class="empty" id="afdEmpty" hidden>Belum ada data.</p>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h3>Perilaku Berisiko Terbanyak</h3></div>
+          <div class="chart-box" id="arbBox"><canvas id="chArb" aria-label="Grafik kode at risk terbanyak"></canvas></div>
+          <p class="empty" id="arbEmpty" hidden>Belum ada temuan At Risk.</p>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h3>Jenis Nearmiss Terbanyak</h3></div>
+          <div class="chart-box" id="nmBox"><canvas id="chNm" aria-label="Grafik kode nearmiss terbanyak"></canvas></div>
+          <p class="empty" id="nmEmpty" hidden>Belum ada temuan Nearmiss.</p>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h3>Rincian</h3></div>
+          <div class="breakdown" id="breakdown"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DATA LAPORAN -->
+    <section class="view" id="view-laporan" hidden>
+      <div class="panel">
+        <div class="panel-head">
+          <div class="seg" id="typeTabs" role="tablist">
+            <button type="button" data-type="atrisk" class="active">At Risk</button>
+            <button type="button" data-type="nearmiss">Nearmiss</button>
+            <button type="button" data-type="kesehatan">RTW</button>
+            <button type="button" data-type="apd">APD</button>
+            <button type="button" data-type="cka">CKA</button>
+          </div>
+          <div class="seg" id="statusTabs" role="group" aria-label="Status">
+            <button type="button" data-status="" class="active">Semua</button>
+            <button type="button" data-status="UPLOADED">Belum diverifikasi</button>
+            <button type="button" data-status="VERIFIED">Verified</button>
+            <button type="button" data-status="PERBAIKAN">Perlu Perbaikan</button>
+          </div>
+          <div class="seg" id="modeTabs" role="group" aria-label="Tampilan">
+            <button type="button" data-mode="tabel" class="active">Tabel Tanggal</button>
+            <button type="button" data-mode="daftar">Daftar</button>
+          </div>
+          <span class="muted" id="reportCount"></span>
+        </div>
+
+        <div id="matrixBox">
+          <div class="verify-bar">
+            <button type="button" class="save verify-btn" id="verifyAllBtn" disabled>Verifikasi semua</button>
+            <span class="muted" id="matrixInfo">Klik angka di tabel untuk melihat & memverifikasi laporan hari itu.</span>
+          </div>
+          <p class="muted small-legend matrix-legend">
+            <span class="mx-key v">1</span> semua Verified · <span class="mx-key u">1</span> menunggu otorisasi Asisten · <span class="mx-key a">1</span> siap diverifikasi SHE · <span class="mx-key p">1</span> ada catatan perbaikan · <b>–</b> belum lapor ·
+            ACH = hari lapor ÷ hari kerja (tanpa Minggu)
+          </p>
+          <div class="status-table-wrap"><table class="matrix" id="matrixTable"></table></div>
+        </div>
+
+        <div id="listBox" hidden>
+        <div class="verify-bar">
+          <button type="button" class="save verify-btn" id="verifyBtn" disabled>Verifikasi terpilih</button>
+          <span class="muted" id="verifyInfo">Centang laporan yang sudah dicek, lalu klik Verifikasi terpilih.</span>
+        </div>
+        <div class="table-wrap"><table class="data" id="reportTable"></table></div>
+        <div class="pager">
+          <button type="button" class="btn-outline" id="prevPage">‹ Sebelumnya</button>
+          <span id="pageInfo" class="muted"></span>
+          <button type="button" class="btn-outline" id="nextPage">Berikutnya ›</button>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- KEPATUHAN -->
+    <section class="view" id="view-kepatuhan" hidden>
+      <div class="panel">
+        <div class="panel-head">
+          <div class="seg" id="roleTabs">
+            <button type="button" data-role="MANDOR" class="active">Mandor &amp; Supervisor</button>
+            <button type="button" data-role="ASISTEN">Asisten</button>
+            <button type="button" data-role="ASKEP">Rekap per Askep</button>
+          </div>
+          <span class="muted" id="kepatuhanInfo"></span>
+        </div>
+        <p class="muted small-note">Jumlah laporan per orang pada rentang tanggal dan site yang dipilih. Mandor &amp; supervisor dikelompokkan per Asisten dan Afd/Bagian; angka 0 = belum melapor. Tab Asisten: yang belum melapor paling atas.</p>
+        <div class="table-wrap"><table class="data" id="kepatuhanTable"></table></div>
+      </div>
+    </section>
+
+    <!-- KELOLA USER -->
+    <section class="view" id="view-user" hidden>
+      <div class="panel">
+        <div class="panel-head"><h3>Tambah User</h3></div>
+        <form id="userForm" class="user-form" novalidate>
+          <input name="nama" placeholder="Nama" required>
+          <input name="email" type="email" placeholder="Email" required>
+          <select name="role"><option value="officer">SHE Officer</option><option value="admin">Admin</option></select>
+          <input name="password" placeholder="Password awal (min. 8)" required>
+          <button type="button" class="btn-outline" id="genPass">Buat acak</button>
+          <button type="submit" class="save">Tambah</button>
+        </form>
+        <p class="error" id="userError" hidden></p>
+        <p class="muted small-note">Berikan email & password awal ke user. Saat login pertama, user wajib mengganti password.</p>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><h3>Daftar User</h3></div>
+        <div class="table-wrap"><table class="data" id="userTable"></table></div>
+      </div>
+    </section>
+
+    <!-- GANTI PASSWORD -->
+    <section class="view" id="view-akun" hidden>
+      <form class="panel narrow" id="pwForm" novalidate>
+        <div class="panel-head"><h3>Ganti Password</h3></div>
+        <p class="error" id="pwError" hidden></p>
+        <p class="ok" id="pwOk" hidden>Password berhasil diganti.</p>
+        <label class="field"><span>Password Lama</span><input type="password" name="current" autocomplete="current-password"></label>
+        <label class="field"><span>Password Baru (min. 8 karakter)</span><input type="password" name="password" autocomplete="new-password"></label>
+        <label class="field"><span>Ulangi Password Baru</span><input type="password" name="password2" autocomplete="new-password"></label>
+        <button type="submit" class="save">Simpan Password</button>
+      </form>
+    </section>
+  </div>
+
+  <!-- Detail laporan -->
+  <dialog id="dayDialog" class="day-dialog">
+    <div class="dialog-head">
+      <h3 id="dayTitle">Laporan</h3>
+      <button type="button" class="btn-ghost" id="closeDay" aria-label="Tutup">✕</button>
+    </div>
+    <div id="dayBody"></div>
+    <div class="dialog-foot">
+      <span class="muted" id="dayInfo">Klik baris untuk melihat detail & foto/video.</span>
+      <span class="foot-btns">
+        <button type="button" class="btn-outline note-btn" id="dayNoteBtn" disabled>Beri catatan</button>
+        <button type="button" class="save verify-btn" id="dayVerifyBtn" disabled>Verifikasi terpilih</button>
+      </span>
+    </div>
+  </dialog>
+
+  <dialog id="detail">
+    <div class="dialog-head">
+      <h3 id="detailTitle">Detail</h3>
+      <button type="button" class="btn-ghost" id="closeDetail" aria-label="Tutup">✕</button>
+    </div>
+    <div id="detailBody"></div>
+    <div class="dialog-foot">
+      <button type="button" class="btn-danger" id="deleteBtn">Hapus laporan</button>
+      <span class="foot-btns">
+        <button type="button" class="btn-outline note-btn" id="detailNoteBtn">Beri catatan</button>
+        <button type="button" class="save verify-btn" id="detailVerifyBtn">Verifikasi</button>
+      </span>
+    </div>
+  </dialog>
+
+  <!-- Otorisasi asisten (akun askep) -->
+  <dialog id="authDialog" class="note-dialog">
+    <form method="dialog" id="authForm">
+      <div class="dialog-head">
+        <h3 id="authTitle">Otorisasi</h3>
+        <button type="button" class="btn-ghost" id="closeAuth" aria-label="Tutup">✕</button>
+      </div>
+      <div class="note-body">
+        <p class="muted">Akun ini dipakai bersama. Pilih nama Asisten yang mengecek laporan ini — namanya dicatat sebagai pemberi otorisasi, lalu laporan diteruskan ke SHE Officer untuk diverifikasi.</p>
+        <label class="field"><span>Diotorisasi oleh</span><select id="authAsisten"><option value="">Pilih nama Asisten</option></select></label>
+        <p class="error" id="authError" hidden></p>
+      </div>
+      <div class="dialog-foot">
+        <button type="submit" class="save verify-btn" id="authSave">Otorisasi</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Catatan verifikasi -->
+  <dialog id="noteDialog" class="note-dialog">
+    <form method="dialog" id="noteForm">
+      <div class="dialog-head">
+        <h3 id="noteTitle">Catatan Verifikasi</h3>
+        <button type="button" class="btn-ghost" id="closeNote" aria-label="Tutup">✕</button>
+      </div>
+      <div class="note-body">
+        <p class="muted">Laporan akan berstatus <b>Perlu Perbaikan</b> dan catatan ini terbaca oleh mandor di halaman Cek Status.</p>
+        <div class="note-chips" id="noteChips">
+          <button type="button">Foto tidak sesuai</button>
+          <button type="button">Foto tidak menggunakan timestamp</button>
+          <button type="button">Foto tidak jelas / buram</button>
+          <button type="button">Video tidak sesuai</button>
+          <button type="button">Data tidak lengkap / tidak sesuai</button>
+        </div>
+        <label class="field"><span>Catatan</span><textarea id="noteText" rows="3" maxlength="500" placeholder="Pilih di atas atau tulis catatan sendiri"></textarea></label>
+        <p class="error" id="noteError" hidden></p>
+      </div>
+      <div class="dialog-foot">
+        <button type="submit" class="save verify-btn warn-btn" id="noteSave">Simpan catatan</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+  <script type="module" src="dashboard.js"></script>
+</body>
+</html>
